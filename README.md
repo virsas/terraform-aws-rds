@@ -23,13 +23,13 @@ A Terraform module for managing [Amazon RDS](https://docs.aws.amazon.com/AmazonR
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
 
 ---
 
@@ -45,7 +45,7 @@ data "aws_secretsmanager_secret_version" "rds" {
 }
 
 module "rds" {
-  source = "git::https://github.com/virsas/terraform-aws-rds.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-rds.git?ref=v2.0"
 
   subnet_create  = true
   subnet_name    = "vss-api-subnet-group"
@@ -74,7 +74,7 @@ Create a highly available Aurora PostgreSQL cluster with three instances (one wr
 
 ```hcl
 module "rds_production" {
-  source = "git::https://github.com/virsas/terraform-aws-rds.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-rds.git?ref=v2.0"
 
   subnet_create  = true
   subnet_name    = "vss-prod-subnet-group"
@@ -142,7 +142,7 @@ Run the module against the Aurora MySQL engine. Note that the engine, engine ver
 
 ```hcl
 module "rds_mysql" {
-  source = "git::https://github.com/virsas/terraform-aws-rds.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-rds.git?ref=v2.0"
 
   subnet_create  = true
   subnet_name    = "vss-mysql-subnet-group"
@@ -185,7 +185,7 @@ Restore a short lived development cluster from an existing snapshot, reusing a s
 
 ```hcl
 module "rds_restore" {
-  source = "git::https://github.com/virsas/terraform-aws-rds.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-rds.git?ref=v2.0"
 
   subnet_create = false
   params_create = false
